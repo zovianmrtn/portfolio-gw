@@ -1,0 +1,50 @@
+main .window {
+  position:absolute;inset:0;margin:auto;
+  width:min(780px,100% - 240px);height:fit-content;
+  max-height:100%;overflow:auto;outline:none;
+  translate:clamp(calc(50% - 50vw),var(--x),calc(50vw - 50%))
+    clamp(calc(50% - (100dvh - var(--bar))/2),var(--y),calc((100dvh - var(--bar))/2 - 50%));
+}
+main { overflow:clip }
+.window[data-active=false] .title-bar { background:#686868 }
+.window .title-bar { position:sticky;top:0;z-index:1;gap:2px }
+.title-bar strong { flex:1;cursor:move;user-select:none }
+.title-bar button { min-width:24px;padding:0;font:bold 17px Arial }
+.pending { background:#f7f6ee;margin:10px;padding:30px }
+.pending h2 { font: bold 24px Arial;margin:0 0 20px }
+main .window.full { width:100%;height:100%;max-width:none;translate:none }
+.shortcuts button,.shortcuts button:not(:disabled):active {
+  background:transparent;box-shadow:none;color:white;font:inherit;
+  text-shadow:var(--label-shadow);width:100%;padding:0;cursor:pointer;
+}
+.shortcuts button:hover,.shortcuts button:focus-visible { background:#144584;outline:1px dotted white }
+.actions button,footer button { display:flex;align-items:center;gap:6px;cursor:pointer }
+.actions button { min-height:37px;padding:0 14px;font:bold 14px Arial }
+button:focus-visible { outline:2px dashed navy;outline-offset:-4px }
+footer { z-index:10 }
+.launcher { position:relative }
+footer .start { height:100%;padding:0 8px }
+.programs { position:absolute;bottom:100%;width:220px;padding:4px }
+.programs strong { display:block;padding:12px;background:navy;color:white }
+.programs button { width:100%;height:44px;box-shadow:none;padding:8px }
+.programs button:hover,.programs button:focus-visible { color:white;background:navy }
+.tasks { min-width:0;display:flex;overflow:auto;scrollbar-width:thin;gap:3px }
+.tasks .task { display:flex;padding:0 8px;justify-content:flex-start }
+.task svg { flex:none }
+.task span { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 }
+@media(max-width:960px),(max-height:550px) {
+  main .window { position:relative;width:100%;translate:none;margin:0 }
+  main .window[data-active=false] { display:none }
+  main .window.full { position:fixed;bottom:var(--bar);height:calc(100dvh - var(--bar)) }
+  .title-bar strong { cursor:default }
+  .title-bar button { min-width:40px;height:40px }
+  .actions button { min-height:44px;padding:0 7px;font-size:13px;flex:auto }
+  .tasks .task { width:44px;justify-content:center }
+  .task span { display:none }
+  .tasks { scrollbar-width:none }
+}
+@media(max-width:540px) {
+  footer .start { font-size:13px;padding:0 5px }
+  .tray svg { display:none }
+  .tasks { flex:1 }
+}

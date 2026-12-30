@@ -1,0 +1,131 @@
+* { box-sizing:border-box }
+body {
+  --silver:#c0c0c0;
+  --bar:46px;
+  --label-shadow:0 1px 2px #000,1px 1px 3px #000,0 0 5px #000b;
+  background:#2268af;
+  font:14px Tahoma,Arial,sans-serif;
+}
+main {
+  min-height:calc(100dvh - var(--bar));
+  display:grid;
+  place-items:center;
+  position:relative;
+  padding:40px 120px;
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0 0 var(--bar);
+  z-index:-1;
+  background:url('./bliss.jpg') center center / cover no-repeat;
+}
+.shortcuts {
+  position:absolute;
+  left:12px;
+  top:21px;
+  display:grid;
+  gap:clamp(13px,4vh,42px);
+  padding:0;
+  margin:0;
+  list-style:none;
+  color:white;
+  text-align:center;
+  font-size:13px;
+}
+li { width:94px }
+li svg { display:block;width:42px;margin:0 auto 6px;filter:drop-shadow(2px 3px #0006) }
+.raised,footer button {
+  background:var(--silver);
+  box-shadow:inset 1px 1px white,inset -1px -1px #111,inset -2px -2px gray;
+}
+.inset,footer button[aria-pressed=true] {
+  box-shadow:inset 1px 1px gray,inset 2px 2px #111,inset -1px -1px white;
+}
+.window {
+  font:inherit;
+  width:min(100%,780px);
+  padding:4px;
+  filter:drop-shadow(7px 9px 0 #0004);
+}
+.title-bar { padding:4px 5px; background:linear-gradient(90deg,#000080,#136dc3) }
+.title-bar strong,.actions span,footer span,.tray {
+  display:flex;align-items:center;gap:7px;
+}
+.title-bar strong { color:white;font:bold 14px Arial }
+.title-bar svg,footer svg,.actions svg { width:20px }
+.title-bar b { display:inline-block;text-align:center;width:21px;color:black;font: bold 17px/20px Arial }
+.title-bar b:last-child { margin-left:4px }
+.sheet {
+  margin:10px 8px 8px;
+  padding:2px;
+  display:grid;
+  grid-template-columns:32% 1fr;
+  background:#f7f6ee;
+}
+.about-photo {
+  position:relative;
+  overflow:hidden;
+  background:#ddd8cb;
+}
+.about-photo img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 55%;
+}
+@media(min-width:961px) and (min-height:551px) {
+  .window:not(.full) .about-photo img {
+    transform:scale(1.32);
+    transform-origin:50% 56%;
+  }
+  .full .about-photo { min-height:26vw }
+  @media(max-width:1180px) {
+    .window:not(.full) .about-photo img { transform:scale(1.15) }
+  }
+}
+article { padding:46px 7% }
+small { color:#00645c;font:bold 14px monospace }
+h1 { font:bold clamp(28px,3vw,40px)/1.09 Arial;letter-spacing:-1.4px;margin:15px 0 7px;color:#10122c }
+article strong { color:#000080;font-size:19px }
+p { font:16px/1.55 Arial;color:#292b37;margin:22px 0 28px }
+.actions { display:flex;gap:10px }
+.actions span { min-height:37px;padding:0 15px;font-weight:bold }
+footer {
+  position:sticky;bottom:0;
+  height:var(--bar);padding:6px;
+  background:var(--silver);box-shadow:inset 0 2px white;
+  display:flex;gap:8px;font-weight:bold;
+}
+footer span,.tray { padding:0 10px }
+.start { font-size:16px }
+.task,footer button[aria-pressed=true] { background:#dedede }
+.task { width:min(30vw,200px) }
+footer [role] { margin-left:auto;display:flex;gap:2px }
+footer button { font:bold 14px Arial;min-width:44px;color:black;cursor:pointer }
+footer button:focus-visible { outline:2px dashed navy;outline-offset:-5px }
+.tray { font-weight:normal }
+@media(max-width:960px),(max-height:550px) {
+  main { display:flex;flex-direction:column;justify-content:center;padding:24px 12px;gap:26px }
+  .shortcuts { position:static;grid-template-columns:repeat(3,1fr);gap:22px 8px }
+  .sheet { grid-template-columns:1fr }
+  .about-photo { aspect-ratio:6/5;width:100% }
+  article { padding:24px 6% }
+  .actions span { padding:0 8px;font-size:13px }
+  .window { max-width:560px }
+  body { --bar:56px }
+}
+@media(max-width:540px) {
+  .task { display:none }
+  .sheet { margin:6px 3px 3px }
+  .sheet article { padding-block:16px }
+  .actions { gap:6px }
+  .actions span { justify-content:center;flex:auto;min-height:44px }
+  .actions svg { width:16px }
+  p { margin:16px 0 20px }
+  article strong { font-size:16px }
+  .tray { padding:0 7px }
+  footer { gap:4px }
+}
